@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n>1$",
+      "id": "index-range",
+      "lean_fragment": "∀ n : ℕ, 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a least positive integer $m$ with $\\gcd(m,\\varphi(m))=n$",
+      "id": "least-positive-preimage",
+      "lean_fragment": "∃ m : ℕ, IsLeast {k : ℕ | 0 < k ∧ k.gcd k.totient = n} m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\varphi$ is Euler’s totient function, and $P^+(n)$ is the greatest prime factor of $n$ for $n>1$. For these indices, OEIS A129598 has $a(n)=nP^+(n)$.",
+      "id": "divisor-definition",
+      "lean_fragment": "n * n.maxPrimeFac",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and does $nP^+(n)$ divide this $m$? In OEIS notation, the divisibility is $a(n)\\mid\\mathrm{A050399}(n)$.",
+      "id": "divisibility-direction",
+      "lean_fragment": "n * n.maxPrimeFac ∣ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-23d01b911586f9a2d7db27b659998413ac901392",
+  "reading": {
+    "en": {
+      "contribution": "The target quantifies over every n ≥ 2, requires an attained least positive gcd–totient preimage, and asks whether the product nP⁺(n) divides that same witness.",
+      "credit": "Antti Karttunen is credited for Conjecture 2 in OEIS A129598. Christian G. Bower is credited for the A050399 entry. TrureTuring supplies the later formal proof at the pinned result declaration.",
+      "motivation": "The defining gcd equation already makes n a divisor of every preimage. Karttunen asks whether the first positive preimage has the extra factor given by the largest prime of n.",
+      "statement": "For every integer $n>1$, does there exist a least positive integer $m$ with $\\gcd(m,\\varphi(m))=n$, and does $nP^+(n)$ divide this $m$? In OEIS notation, the divisibility is $a(n)\\mid\\mathrm{A050399}(n)$.",
+      "title": "Karttunen’s OEIS A129598 Conjecture 2 on least gcd–totient preimage divisibility"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个 n ≥ 2 要求最小正 gcd–欧拉函数原像存在，并要求 n 与其最大素因子的乘积整除这个最小原像。",
+      "credit": "OEIS A129598 猜想 2 归于 Antti Karttunen。A050399 条目署名为 Christian G. Bower。后续形式化证明来自 TrureTuring 固定提交中的 result 声明。",
+      "motivation": "最大公因数等式已保证每个原像都能被 n 整除。Karttunen 进一步问，最小正原像是否还含有 n 的最大素因子这一额外因子。",
+      "statement": "对每个整数 $n>1$，是否存在满足 $\\gcd(m,\\varphi(m))=n$ 的最小正整数 $m$，且这个 $m$ 能被 $nP^+(n)$ 整除？用 OEIS 的记号，整除关系为 $a(n)\\mid\\mathrm{A050399}(n)$。",
+      "title": "Karttunen 关于最小正 gcd–欧拉函数原像整除性的 OEIS A129598 猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152747-33AC-KarttunenLeastTotientPreimage",
+  "review_scope": {
+    "boundary_cases": "Both sequences start at index 1. Their first terms are 2 and 1 respectively, so source divisibility would fail there. The condition 1 < n starts the target at 2 and excludes 0 and 1.",
+    "correspondence": {
+      "conclusion": "For each such index there is an m in the positive preimage set below or equal to every member, and the product of n with the greatest prime factor of n divides m.",
+      "correspondence": "The frozen Nat statement uses Mathlib IsLeast for membership and the lower-bound property. Its conjunction applies the OEIS divisibility to the same m that represents A050399(n).",
+      "definitions": "A129598 %N uses the largest prime factor of 2n through A111089, which agrees with P⁺(n) when n ≥ 2. A050399 %N and %o give the smallest positive k with gcd(k, φ(k)) = n.",
+      "hypotheses": "The universal index satisfies 1 < n. Positive membership and the gcd equation constrain the preimage set inside the conclusion. The source imposes no primality or squarefreeness assumption.",
+      "reviewer": "site-review-c9FOWJwTBbUo42hXpB6Sk4rOzKbKNDK0icbJmbRbiak",
+      "scope": "The request covers A129598 %C Conjecture 2. The preceding conjecture about the A089966 positions has its own source coordinate and distinct proposition.",
+      "source_statement": "OEIS A129598 %C gives the complete Conjecture 2 as “Conjecture 2: for all n > 1, a(n) divides A050399(n).” The frozen README expands the two sequence values."
+    },
+    "dependencies": "The target uses mathematical definitions provided by Mathlib for natural-number gcd, Euler totient, greatest prime factor, divisibility, and IsLeast. The later TrureTuring declaration is a proof citation.",
+    "domains": "All three Lean variables n, m, and k range over ℕ. The README quantifies over integer indices greater than one and positive integer preimages, giving the same admissible values.",
+    "nonvacuity": "The existence of A050399(n) is explicit in the existential conclusion for every eligible n. In particular the source tables both give 4 at n = 2, an index to which the target applies.",
+    "preparer": "site-publication-23d01b911586f9a2d7db27b659998413ac901392",
+    "reviewer": "site-review-c9FOWJwTBbUo42hXpB6Sk4rOzKbKNDK0icbJmbRbiak",
+    "source_sha256": "ba9d81a6ca66cc17fd869f387590844d58cbbd958c0daafa69cf30aa73ca8c47",
+    "target_digest": "9d028a9ae1820ed4630230f7c902ca9a2d7feeac920ae0f0b9569a37bed36f4b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "OEIS A129598, Comments (%C), “Conjecture 2: for all n > 1, a(n) divides A050399(n).” See %N, %F and %O for the sequence and indexing, and A050399 %N, %o and %O for the least positive preimage.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen is credited for posing the conjecture in OEIS A129598. Christian G. Bower is credited for the A050399 entry. TrureTuring proves existence, minimality and divisibility for every n > 1 in D5.S3.Factorization.KarttunenLeastTotientPreimage.result, at commit 70996b960d2cd874030af808348326f314616b98.",
+    "revision": "23d01b911586f9a2d7db27b659998413ac901392",
+    "sha256": "ba9d81a6ca66cc17fd869f387590844d58cbbd958c0daafa69cf30aa73ca8c47"
+  },
+  "source_digest": "ba9d81a6ca66cc17fd869f387590844d58cbbd958c0daafa69cf30aa73ca8c47",
+  "sources": {
+    "README.md": {
+      "sha256": "ba9d81a6ca66cc17fd869f387590844d58cbbd958c0daafa69cf30aa73ca8c47"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- OEIS A129598 Conjecture 2 on the least positive gcd–totient preimage. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n →\n    ∃ m : ℕ, IsLeast {k : ℕ | 0 < k ∧ k.gcd k.totient = n} m ∧\n      n * n.maxPrimeFac ∣ m\n",
+    "state": "preparing",
+    "target_digest": "9d028a9ae1820ed4630230f7c902ca9a2d7feeac920ae0f0b9569a37bed36f4b"
+  },
+  "target_id": "proposition"
+}

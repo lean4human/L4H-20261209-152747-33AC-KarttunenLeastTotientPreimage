@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first included index is 2. Index 1 is excluded by the original comment and Lean implication, and the sequences in the source start at 1.",
+      "clause": "index-range",
+      "conclusion": "Each admissible n must have its own least positive preimage and satisfy the divisibility at that index, with no upper limit on n.",
+      "definitions": "The offsets in %O start both sequences at index 1. The first component of the A050399 offset 1,2 gives its initial index.",
+      "dependencies": "This clause depends on the natural-number order and the index convention specified by the source. It imposes no further condition on the index.",
+      "hypotheses": "The condition 1 < n is exactly n > 1 from the comment. Over the integer indices in the README this selects the same values as the Lean natural-number binder.",
+      "nonvacuity": "The hypothesis holds at n = 2, so the implication imposes a genuine claim. Both source tables supply the terms at that index.",
+      "quantifiers": "A129598 %C says “for all n > 1”. The universal n in Lean has type ℕ, and the implication places every eligible n under the same conclusion.",
+      "scope_and_credit": "The universal range comes from the second conjecture on A129598 %C in Karttunen’s entry. The preceding position conjecture is a distinct question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequality 0 < k excludes zero. Candidate k = 1 has gcd(1,φ(1)) = 1, so it cannot be a preimage for any n in the target range.",
+      "clause": "least-positive-preimage",
+      "conclusion": "IsLeast requires membership of m in the preimage set and m ≤ k for every member k. Membership of the existential witness establishes attainment.",
+      "definitions": "A050399 %N takes the least k with gcd(φ(k),k) = n and %o starts at k = 1. Mathlib gcd is commutative, and k.totient is Euler’s φ(k).",
+      "dependencies": "This clause uses Mathlib Nat.gcd, Nat.totient and IsLeast, with the natural-number order interpreting the smallest positive index from A050399.",
+      "hypotheses": "The condition 0 < k ∧ k.gcd k.totient = n restricts the preimage set. The hypothesis on n remains 1 < n throughout the existential.",
+      "nonvacuity": "An empty preimage set makes the required IsLeast witness impossible, since the witness must itself be a member of the set.",
+      "quantifiers": "For each eligible n the existential supplies a witness m. IsLeast compares it with every natural k meeting the positive preimage predicate.",
+      "scope_and_credit": "The least-preimage definition comes from Christian G. Bower’s A050399 entry, with positivity made explicit by the PARI search in %o.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the divisor is 2 times 2, giving the second term 4. The exceptional value a(1) = 2 is listed in %F outside the target range.",
+      "clause": "divisor-definition",
+      "conclusion": "The natural-number product n * n.maxPrimeFac is the source term a(n) on the full index range of Conjecture 2.",
+      "definitions": "The largest prime factor of 2n in A129598 %N equals that of n when n ≥ 2. Even n already has 2 as a factor, and odd n ≥ 3 has a prime factor above 2. The %t formula also uses n times the largest prime factor of n.",
+      "dependencies": "The interpretation uses natural-number multiplication and Mathlib Nat.maxPrimeFac. The OEIS formula agrees with the Lean expression for every eligible index.",
+      "hypotheses": "For n > 1 the prime factor set of n is nonempty, so Mathlib Nat.maxPrimeFac has the greatest-prime-factor meaning required by the source.",
+      "nonvacuity": "Every index n > 1 has a prime divisor, so the factor denoted by Nat.maxPrimeFac comes from an actual prime factor of n.",
+      "quantifiers": "The divisor is determined for each universally quantified n by n and its greatest prime factor, with no further choice of a prime.",
+      "scope_and_credit": "A129598 provides Karttunen’s sequence formula. The supporting %t implementation is credited there to Vladimir Joseph Stephan Orlovsky.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first included index has 4 ∣ 4 in the terms recorded in %S. At the excluded first index the raw sequence values would give 2 ∣ 1.",
+      "clause": "divisibility-direction",
+      "conclusion": "The source says a(n) divides A050399(n). Lean reads d ∣ m as m being a multiple of d, so the stated operands have the source direction.",
+      "definitions": "The left operand of ∣ is the A129598 term nP⁺(n). The right operand is the least positive gcd–totient preimage denoted by A050399(n).",
+      "dependencies": "The clause depends on natural-number divisibility and on the definitions of both source terms. It can be stated independently of the later proof citation.",
+      "hypotheses": "The input condition is 1 < n, and the witness must satisfy the positive-preimage and leastness requirements in the same conjunction.",
+      "nonvacuity": "The divisibility is checked on an existing positive witness fixed by leastness. An arbitrary larger preimage cannot be used to meet the requirement.",
+      "quantifiers": "For each n > 1 the divisibility conjunct is asserted for the existentially supplied m that also satisfies IsLeast.",
+      "scope_and_credit": "The divisibility conjecture belongs to the A129598 entry credited to Antti Karttunen. The separate TrureTuring result proves this direction on the entire specified range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "32454917a92281c5c79910f6027c27552ca1016b87db5fd2c04dde226495deb4",
+  "repository": "lean4human/L4H-20261209-152747-33AC-KarttunenLeastTotientPreimage",
+  "reviewer_operation": "site-review-c9FOWJwTBbUo42hXpB6Sk4rOzKbKNDK0icbJmbRbiak",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover the source quantifier and its lower endpoint, the existence and attainment of the least positive preimage, the product defining the A129598 term, and the direction of divisibility. A129598 %C, %N, %F, %t and %O and A050399 %N, %o and %O give the precise comparison. A050399 puts φ(k) first in the gcd, which agrees with the frozen formula by commutativity. The separate position conjecture in the preceding sentence of A129598 %C and Wilson’s bound in A050399 %C have their own scopes.",
+  "source_digest": "ba9d81a6ca66cc17fd869f387590844d58cbbd958c0daafa69cf30aa73ca8c47",
+  "target_id": "proposition"
+}
